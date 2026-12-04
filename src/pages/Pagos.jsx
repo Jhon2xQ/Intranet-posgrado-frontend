@@ -4,6 +4,13 @@ import { useNotification } from "../hooks/useNotification";
 import PaymentSummary from "../components/ui/PaymentSummary";
 import LoadingSpinner from "../components/common/LoadingSpinner";
 
+const formatPaymentDate = (dateStr) => {
+  if (!dateStr) return "-";
+  const [year, month, day] = dateStr.slice(0, 10).split("-").map(Number);
+  if (!year || !month || !day) return "-";
+  return `${day}/${month}/${year}`;
+};
+
 const Pagos = () => {
   const { addNotification } = useNotification();
   const [loading, setLoading] = useState(true);
@@ -168,9 +175,7 @@ const Pagos = () => {
                             })}
                           </td>
                           <td className="py-3 px-4 text-neutral-700 dark:text-white/80">
-                            {new Date(payment.fecha).toLocaleDateString(
-                              "es-PE",
-                            )}
+                            {formatPaymentDate(payment.fecha)}
                           </td>
                           <td className="py-3 px-4 text-neutral-700 dark:text-white/80">
                             {payment.lugarPago}
@@ -196,9 +201,7 @@ const Pagos = () => {
                               })}
                             </td>
                             <td className="py-3 px-4 text-neutral-700 dark:text-white/80">
-                              {new Date(payment.fecha).toLocaleDateString(
-                                "es-PE",
-                              )}
+                              {formatPaymentDate(payment.fecha)}
                             </td>
                             <td className="py-3 px-4 text-neutral-700 dark:text-white/80">
                               {payment.lugarPago}
