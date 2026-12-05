@@ -256,11 +256,10 @@ const Notas = () => {
                     </td>
                     <td className="py-3 px-4 text-center">
                       <span
-                        className={`px-2 py-1 rounded-full text-xs font-medium ${
-                          grade.nota >= grade.notaAprobacion
+                        className={`px-2 py-1 rounded-full text-xs font-medium ${grade.nota >= grade.notaAprobacion
                             ? "bg-green-500/20 text-green-400"
                             : "bg-red-500/20 text-red-400"
-                        }`}
+                          }`}
                       >
                         {getGradeStatus(grade.nota, grade.notaAprobacion)}
                       </span>
@@ -270,7 +269,7 @@ const Notas = () => {
                     </td>
                     <td className="py-3 px-4 text-gray-700 dark:text-white/80">
                       {grade.fechaFin
-                        ? new Date(grade.fechaFin).toLocaleDateString("es-PE")
+                        ? grade.fechaFin.split("-").reverse().join("/")
                         : "-"}
                     </td>
                     <td className="py-3 px-4 text-center text-gray-700 dark:text-white/80">
